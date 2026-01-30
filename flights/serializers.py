@@ -9,10 +9,10 @@ class LegSerializer(serializers.Serializer):
 
 class FlightSearchSerializer(serializers.Serializer):
     legs = LegSerializer(many=True)
-    ADT = serializers.CharField(default='1')
-    CNN = serializers.CharField(default='0')
-    INF = serializers.CharField(default='0')
-    cabin = serializers.CharField(default='C')
+    ADT = serializers.CharField(default="1")
+    CNN = serializers.CharField(default="0")
+    INF = serializers.CharField(default="0")
+    cabin = serializers.CharField(default="C")
 
     def validate_legs(self, value):
         if not value:
@@ -29,4 +29,3 @@ class FlightResultSerializer(serializers.Serializer):
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     airline = serializers.CharField()
     trip_type = serializers.CharField()
-    

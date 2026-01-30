@@ -3,9 +3,9 @@ from django.db import models
 
 class Flight(models.Model):
     TRIP_TYPES = [
-        ('one-way', 'One Way'),
-        ('return', 'Return'),
-        ('multi-city', 'Multi City'),
+        ("one-way", "One Way"),
+        ("return", "Return"),
+        ("multi-city", "Multi City"),
     ]
 
     departure = models.CharField(max_length=10)
@@ -17,9 +17,9 @@ class Flight(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
         indexes = [
-            models.Index(fields=['departure', 'arrival', 'date']),
+            models.Index(fields=["departure", "arrival", "date"]),
         ]
 
     def __str__(self):

@@ -6,13 +6,20 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('flights', '0001_initial'),
+        ("flights", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='flight',
-            name='trip_type',
-            field=models.CharField(choices=[('one-way', 'One Way'), ('return', 'Return'), ('multi-city', 'Multi City')], max_length=20),
+            model_name="flight",
+            name="trip_type",
+            field=models.CharField(
+                choices=[
+                    ("one-way", "One Way"),
+                    ("return", "Return"),
+                    ("multi-city", "Multi City"),
+                ],
+                max_length=20,
+            ),
         ),
     ]
